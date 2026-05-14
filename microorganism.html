@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora | Microorganisms World</title>
+    <style>
+        /* --- NEXORA BIO THEME VARIABLES --- */
+        :root {
+            /* Backgrounds */
+            --bg-black: #050505;
+            --bg-panel: #121212;
+            --bg-card: #1a1a1a;
+
+            /* Text */
+            --text-white: #ffffff;
+            --text-muted: #b0b0b0;
+
+            /* Biological Accents */
+            --brand-cyan: #00bcd4;   
+            --micro-green: #00e676;  
+            --micro-purple: #d500f9; 
+            --danger-red: #ff1744;   
+            --soil-brown: #8d6e63;   
+            --border-color: #333333;
+
+            /* Fonts */
+            --font-mono: 'Courier New', Courier, monospace;
+            --font-sans: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* --- RESET --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-muted);
+            font-family: var(--font-sans);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3, h4 { color: var(--text-white); margin-bottom: 1rem; font-weight: 700; }
+        h1 { font-size: 3.5rem; letter-spacing: -1px; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); }
+        h2 { 
+            font-size: 2rem; 
+            margin-bottom: 30px; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            margin-top: 80px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+        h3 { font-size: 1.5rem; margin-top: 30px; color: var(--brand-cyan); }
+        h4 { font-size: 1.2rem; margin-top: 20px; color: #ddd; }
+        p { margin-bottom: 15px; font-size: 1.05rem; }
+        ul { margin-left: 20px; margin-bottom: 20px; }
+        li { margin-bottom: 8px; }
+
+        /* --- COLOR UTILS --- */
+        .text-green { color: var(--micro-green); }
+        .text-red { color: var(--danger-red); }
+        .text-purple { color: var(--micro-purple); }
+
+        /* --- LAYOUT --- */
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 25px; }
+        section { padding: 60px 0; border-bottom: 1px solid #1f1f1f; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: rgba(5, 5, 5, 0.95);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+        .nav-inner { display: flex; justify-content: space-between; align-items: center; }
+        .nexora-logo { font-family: var(--font-mono); font-weight: bold; font-size: 1.2rem; color: #fff; display: flex; align-items: center; gap: 10px; }
+        .nav-links { display: flex; gap: 20px; list-style: none; }
+        .nav-links a { font-size: 0.9rem; color: var(--text-muted); text-decoration: none; transition: 0.3s; }
+        .nav-links a:hover { color: var(--brand-cyan); text-shadow: 0 0 5px var(--brand-cyan); }
+
+        /* --- HERO WITH CSS PATTERN (No Image) --- */
+        #intro { 
+            text-align: center; 
+            padding: 150px 20px; 
+            /* CSS Gradient Pattern - No external file needed */
+            background: 
+                radial-gradient(circle at 50% 50%, rgba(0, 188, 212, 0.1) 0%, transparent 50%),
+                linear-gradient(45deg, #050505 25%, #0a0a0a 25%, #0a0a0a 50%, #050505 50%, #050505 75%, #0a0a0a 75%, #0a0a0a 100%);
+            background-size: 40px 40px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .hero-title { color: var(--brand-cyan); margin-bottom: 20px; }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border: 1px solid var(--brand-cyan);
+            color: var(--brand-cyan);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-family: var(--font-mono);
+            font-weight: bold;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        .btn:hover { background: var(--brand-cyan); color: #000; box-shadow: 0 0 15px var(--brand-cyan); }
+
+        /* --- SVG IMAGE CARDS --- */
+        .microbe-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .microbe-card:hover { transform: translateY(-5px); border-color: var(--brand-cyan); }
+        
+        /* The SVG container */
+        .microbe-visual {
+            width: 150px;
+            height: 150px;
+            margin-bottom: 15px;
+            background: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #333;
+        }
+        
+        /* Internal SVG Styles */
+        svg { width: 100px; height: 100px; }
+
+        /* --- CARDS --- */
+        .card {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card.friendly { border-left: 4px solid var(--micro-green); }
+        .card.harmful { border-left: 4px solid var(--danger-red); }
+        .card.chemical { border-left: 4px solid var(--micro-purple); }
+
+        /* --- TABLES --- */
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: var(--bg-card); border-radius: 8px; overflow: hidden; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #333; }
+        th { background: #252525; color: var(--brand-cyan); }
+
+        /* --- NITROGEN CYCLE CSS DIAGRAM (No Image) --- */
+        .cycle-flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .flow-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .cycle-box {
+            background: var(--bg-panel);
+            border: 1px solid var(--soil-brown);
+            padding: 15px;
+            border-radius: 8px;
+            width: 160px;
+            text-align: center;
+            position: relative;
+        }
+        .cycle-box strong { display: block; color: var(--brand-cyan); font-size: 0.9rem; }
+        .cycle-box span { font-size: 0.8rem; color: #888; }
+        .arrow-down { 
+            font-size: 2rem; 
+            color: var(--soil-brown); 
+            line-height: 0.5;
+        }
+        .arrow-side {
+            font-size: 1.5rem;
+            color: var(--soil-brown);
+            margin: 0 10px;
+        }
+
+        /* --- QUIZ --- */
+        .quiz-section { background: linear-gradient(180deg, var(--bg-black) 0%, #0a1f1f 100%); }
+        .quiz-box {
+            background: var(--bg-card);
+            padding: 40px;
+            border: 1px solid var(--brand-cyan);
+            border-radius: 10px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .q-item { margin-bottom: 25px; border-bottom: 1px solid #333; padding-bottom: 20px; }
+        .q-item h4 { color: var(--text-white); margin-bottom: 15px; }
+        .options label {
+            display: block;
+            padding: 12px;
+            background: rgba(255,255,255,0.05);
+            cursor: pointer;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            transition: 0.2s;
+        }
+        .options label:hover { background: rgba(0, 188, 212, 0.1); }
+        .options input { margin-right: 10px; accent-color: var(--brand-cyan); }
+        #quiz-result { margin-top: 20px; text-align: center; font-weight: bold; padding: 15px; border-radius: 5px; display: none; }
+
+        /* --- FOOTER --- */
+        footer { background: #000; padding: 60px 0; border-top: 1px solid #222; text-align: center; }
+        .footer-logo { margin-bottom: 20px; justify-content: center; display: flex; align-items: center; gap: 10px; color: #fff; font-weight: bold; font-family: var(--font-mono); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container nav-inner">
+            <a href="#" class="nexora-logo">
+                <svg width="24" height="24" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 5 L93 27.5 V72.5 L50 95 L7 72.5 V27.5 L50 5Z" fill="none" stroke="#00bcd4" stroke-width="10"/>
+                    <circle cx="50" cy="50" r="10" fill="#00bcd4"/>
+                </svg>
+                NEXORA
+            </a>
+            <ul class="nav-links">
+                <li><a href="#types">Types</a></li>
+                <li><a href="#friendly">Friendly</a></li>
+                <li><a href="#harmful">Harmful</a></li>
+                <li><a href="#preservation">Preservation</a></li>
+                <li><a href="#nitrogen">Nitrogen</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 1 & 2. MICROORGANISMS & INTRO -->
+    <section id="intro">
+        <div class="container">
+            <h1 class="hero-title">The Invisible World<br>of Microorganisms</h1>
+            <p style="max-width: 700px; margin: 0 auto 30px auto; font-size: 1.2rem; text-shadow: 1px 1px 2px black;">
+                Microorganisms are tiny living organisms, invisible to the naked eye. They are all around us—in air, water, soil, and even inside our bodies. They can be beneficial or extremely harmful.
+            </p>
+            <a href="#types" class="btn">Explore Microbes</a>
+        </div>
+    </section>
+
+    <!-- 3. IMAGES (TYPES) - CODE GENERATED (NO INTERNET NEEDED) -->
+    <section id="types">
+        <div class="container">
+            <h2>3. Images: Types of Microorganisms</h2>
+            <p>Microorganisms are classified into four major groups.</p>
+            <div class="grid-4">
+                <!-- BACTERIA (SVG) -->
+                <div class="microbe-card">
+                    <div class="microbe-visual">
+                        <!-- Code Drawing of Bacteria -->
+                        <svg viewBox="0 0 100 100">
+                            <rect x="20" y="35" width="60" height="30" rx="15" fill="#00e676" opacity="0.8"/>
+                            <circle cx="50" cy="50" r="8" fill="#004d40"/>
+                            <path d="M80 40 Q95 40 95 50 Q95 60 80 60" fill="none" stroke="#00e676" stroke-width="3"/>
+                        </svg>
+                    </div>
+                    <h4>Bacteria</h4>
+                    <p style="font-size: 0.8rem;">Unicellular, found everywhere. Example: E. coli.</p>
+                </div>
+                <!-- FUNGI (SVG) -->
+                <div class="microbe-card">
+                    <div class="microbe-visual">
+                        <!-- Code Drawing of Fungi -->
+                        <svg viewBox="0 0 100 100">
+                            <path d="M30 60 Q20 30 50 20 Q80 30 70 60" fill="#d500f9" opacity="0.8"/>
+                            <rect x="40" y="60" width="20" height="25" fill="#4a148c"/>
+                        </svg>
+                    </div>
+                    <h4>Fungi</h4>
+                    <p style="font-size: 0.8rem;">Multicellular. Example: Mushrooms, Moulds, Yeast.</p>
+                </div>
+                <!-- PROTOZOA (SVG) -->
+                <div class="microbe-card">
+                    <div class="microbe-visual">
+                        <!-- Code Drawing of Amoeba -->
+                        <svg viewBox="0 0 100 100">
+                            <path d="M50 20 Q70 20 80 40 Q90 60 70 80 Q50 90 30 80 Q10 60 20 40 Q30 20 50 20" fill="#00bcd4" opacity="0.6"/>
+                            <circle cx="50" cy="50" r="10" fill="#006064"/>
+                        </svg>
+                    </div>
+                    <h4>Protozoa</h4>
+                    <p style="font-size: 0.8rem;">Unicellular, animal-like. Example: Amoeba, Paramecium.</p>
+                </div>
+                <!-- ALGAE (SVG) -->
+                <div class="microbe-card">
+                    <div class="microbe-visual">
+                        <!-- Code Drawing of Algae -->
+                        <svg viewBox="0 0 100 100">
+                            <path d="M20 90 Q30 70 20 50 T20 10" fill="none" stroke="#76ff03" stroke-width="8" stroke-linecap="round"/>
+                            <path d="M50 90 Q60 70 50 50 T50 10" fill="none" stroke="#76ff03" stroke-width="8" stroke-linecap="round"/>
+                            <path d="M80 90 Q90 70 80 50 T80 10" fill="none" stroke="#76ff03" stroke-width="8" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h4>Algae</h4>
+                    <p style="font-size: 0.8rem;">Photosynthetic, found in water. Example: Spirogyra.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. WHERE DO MICROORGANISMS LIVE & 5. MICROORGANISMS AND YOU, US -->
+    <section>
+        <div class="container">
+            <h2>Habitat & Interaction</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>4. Where do microorganisms live?</h3>
+                    <p>Microorganisms are ubiquitous (found everywhere). They can survive under all types of environment, ranging from ice cold climates to hot springs, and deserts to marshy lands.</p>
+                    <ul>
+                        <li><strong>Water:</strong> Ponds, rivers, oceans.</li>
+                        <li><strong>Soil:</strong> Crucial for fertility.</li>
+                        <li><strong>Air:</strong> Carried by wind.</li>
+                        <li><strong>Bodies:</strong> Inside humans and animals.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>5. Microorganisms and you, us</h3>
+                    <p>Microorganisms have a close relationship with us.</p>
+                    <ul>
+                        <li>Some are <strong>friendly</strong> and help in digestion (Lactobacillus) and making food (Curd, Bread).</li>
+                        <li>Some are <strong>harmful</strong> and cause diseases in humans, plants, and animals.</li>
+                        <li>They are used in cleaning the environment (decomposers).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FRIENDLY MICROORGANISMS -->
+    <section id="friendly">
+        <div class="container">
+            <h2 class="text-green">6. Friendly Microorganisms</h2>
+            <p>Not all microbes are bad. Many are essential for our survival and economy.</p>
+            
+            <h4>7. Making of Curd and Bread</h4>
+            <div class="grid-2">
+                <div class="card friendly">
+                    <h4>Curd (Yogurt)</h4>
+                    <p>Bacteria called <strong>Lactobacillus</strong> promote the formation of curd. It converts milk into curd by acting on the lactose sugar.</p>
+                </div>
+                <div class="card friendly">
+                    <h4>Bread</h4>
+                    <p><strong>Yeast</strong> (a fungus) is used in the baking industry. Yeast reproduces rapidly and produces carbon dioxide during respiration. Bubbles of this gas fill the dough and increase its volume (making it fluffy).</p>
+                </div>
+            </div>
+
+            <h4>8. Commercial Use of Microorganisms</h4>
+            <div class="card friendly" style="margin-bottom: 20px;">
+                <p>Microbes are used to manufacture various industrial products:</p>
+                <ul>
+                    <li><strong>Alcohol & Wine:</strong> Yeast ferments sugar to produce alcohol.</li>
+                    <li><strong>Vinegar:</strong> Acetic acid bacteria convert alcohol to vinegar.</li>
+                    <li><strong>Aerated Drinks:</strong> Carbon dioxide produced by yeast is used.</li>
+                </ul>
+            </div>
+
+            <h4>9. Medicinal Use of Microorganisms</h4>
+            <div class="card friendly" style="margin-bottom: 20px;">
+                <p>Antibiotics are medicines produced by certain microorganisms to kill or stop the growth of disease-causing microbes.</p>
+                <p><strong>Example:</strong> Penicillin (from fungus <em>Penicillium</em>), Streptomycin.</p>
+            </div>
+
+            <h4>10. Vaccine</h4>
+            <div class="card friendly">
+                <p>Vaccines are dead or weakened microbes introduced into a healthy body. The body fights and kills them by producing suitable antibodies. These antibodies remain in the body and protect us from future attacks (e.g., Polio, Cholera, Smallpox vaccines).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. INCREASING SOIL FERTILITY & 12. CLEANING THE ENVIRONMENT -->
+    <section>
+        <div class="container">
+            <div class="grid-2">
+                <div>
+                    <h3 class="text-green">11. Increasing Soil Fertility</h3>
+                    <p>Some bacteria and blue-green algae (Cyanobacteria) are able to <strong>fix nitrogen</strong> from the atmosphere to enrich the soil with nitrogen and increase its fertility.</p>
+                    <p><strong>Example:</strong> Rhizobium bacteria in legume roots.</p>
+                </div>
+                <div>
+                    <h3 class="text-green">12. Cleaning the Environment</h3>
+                    <p>Microorganisms act as nature's scavengers. They decompose dead organic waste (plant and animal remains) into harmless and simple substances, thereby cleaning the environment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 13. HARMFUL MICROORGANISMS -->
+    <section id="harmful">
+        <div class="container">
+            <h2 class="text-red">13. Harmful Microorganisms</h2>
+            <p>Microorganisms that cause diseases are called <strong>Pathogens</strong>.</p>
+
+            <h4>14. Diseases causing microorganisms in Humans</h4>
+            <div class="card harmful" style="margin-bottom: 20px;">
+                <table>
+                    <tr>
+                        <th>Disease</th>
+                        <th>Microbe</th>
+                        <th>Type</th>
+                    </tr>
+                    <tr>
+                        <td>Tuberculosis</td>
+                        <td>Mycobacterium</td>
+                        <td>Bacteria</td>
+                    </tr>
+                    <tr>
+                        <td>Common Cold</td>
+                        <td>Rhinovirus</td>
+                        <td>Virus</td>
+                    </tr>
+                    <tr>
+                        <td>Malaria</td>
+                        <td>Plasmodium</td>
+                        <td>Protozoa</td>
+                    </tr>
+                    <tr>
+                        <td>Skin Infections</td>
+                        <td>Fungi</td>
+                        <td>Fungi</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h4>15. Diseases causing microorganisms in Animals and Plants</h4>
+            <div class="grid-2">
+                <div class="card harmful">
+                    <h4>In Animals</h4>
+                    <ul>
+                        <li><strong>Foot and Mouth disease:</strong> Cattle (Virus)</li>
+                        <li><strong>Anthrax:</strong> Cattle (Bacteria)</li>
+                    </ul>
+                </div>
+                <div class="card harmful">
+                    <h4>In Plants</h4>
+                    <ul>
+                        <li><strong>Rust of Wheat:</strong> Fungi</li>
+                        <li><strong>Citrus Canker:</strong> Bacteria</li>
+                        <li><strong>Tobacco Mosaic:</strong> Virus</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h4>16. Food Poisoning</h4>
+            <div class="card harmful">
+                <p>Microorganisms that grow on our food sometimes produce toxic substances. These make the food poisonous and cause serious illness or even death.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 17. FOOD PRESERVATION -->
+    <section id="preservation">
+        <div class="container">
+            <h2>17. Food Preservation</h2>
+            <p>Food poisoning can be prevented by preserving food using various methods to inhibit microbial growth.</p>
+
+            <h4>18. Chemical Method</h4>
+            <p>Preservatives like salts and edible oils are commonly used to check the growth of microorganisms.</p>
+
+            <div class="grid-3">
+                <div class="card chemical">
+                    <h4>19. Preservation by Common Salt</h4>
+                    <p>Used to preserve meat and fish for ages. Also used in pickles (e.g., raw mango, amla).</p>
+                </div>
+                <div class="card chemical">
+                    <h4>20. Preservation by Sugar</h4>
+                    <p>Sugar reduces moisture content, inhibiting bacterial growth. Used in jams, jellies, and squashes.</p>
+                </div>
+                <div class="card chemical">
+                    <h4>21. Preservation by Oil and Vinegar</h4>
+                    <p>Oil prevents contact with air (oxygen). Vinegar (acetic acid) makes the medium acidic. Used in pickles and vegetables.</p>
+                </div>
+            </div>
+
+            <div class="grid-2" style="margin-top: 20px;">
+                <div class="card chemical">
+                    <h4>22. Heat and Cold Treatment</h4>
+                    <ul>
+                        <li><strong>Boiling:</strong> Kills microbes.</li>
+                        <li><strong>Pasteurization:</strong> Heating milk to kill microbes without spoiling it.</li>
+                        <li><strong>Freezing:</strong> Slows down microbial growth (Refrigerators).</li>
+                    </ul>
+                </div>
+                <div class="card chemical">
+                    <h4>23. Storage and Packaging</h4>
+                    <p>Dry fruits and vegetables are sealed in airtight packets to prevent the attack of microbes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 24. NITROGEN FIXATION & 25. NITROGEN CYCLE -->
+    <section id="nitrogen">
+        <div class="container">
+            <h2 style="color: var(--soil-brown);">Nitrogen Cycle</h2>
+            
+            <h3>24. Nitrogen Fixation</h3>
+            <p>The process of converting atmospheric nitrogen into forms that plants can use (nitrates and ammonia).</p>
+            <ul>
+                <li><strong>Biological Fixation:</strong> Bacteria (Rhizobium, Blue-green algae) fix nitrogen in the soil.</li>
+                <li><strong>Physical Fixation:</strong> Lightning converts nitrogen gas into oxides.</li>
+            </ul>
+
+            <h3>25. Nitrogen Cycle (Diagram)</h3>
+            <!-- CSS/HTML Flowchart - Guaranteed to work offline -->
+            <div class="card" style="background: #0d1117; border-color: var(--soil-brown);">
+                <div class="cycle-flow">
+                    <!-- Row 1 -->
+                    <div class="flow-row">
+                        <div class="cycle-box">
+                            <strong>Atmosphere</strong>
+                            <span>Nitrogen Gas (N₂)</span>
+                        </div>
+                        <div class="arrow-side">⬇</div>
+                        <div class="cycle-box">
+                            <strong>Fixation</strong>
+                            <span>Lightning / Bacteria</span>
+                        </div>
+                    </div>
+                    
+                    <div class="arrow-down">⬇</div>
+
+                    <!-- Row 2 -->
+                    <div class="flow-row">
+                        <div class="cycle-box" style="border-color: var(--brand-cyan);">
+                            <strong>Soil</strong>
+                            <span>Nitrates (NO₃)</span>
+                        </div>
+                    </div>
+
+                    <div class="arrow-down">⬇</div>
+
+                    <!-- Row 3 -->
+                    <div class="flow-row">
+                        <div class="cycle-box" style="border-color: var(--micro-green);">
+                            <strong>Plants</strong>
+                            <span>Absorb Nitrates</span>
+                        </div>
+                        <div class="arrow-side">→</div>
+                        <div class="cycle-box" style="border-color: var(--micro-purple);">
+                            <strong>Animals</strong>
+                            <span>Eat Plants</span>
+                        </div>
+                    </div>
+
+                    <div class="arrow-down">⬇</div>
+
+                    <!-- Row 4 -->
+                    <div class="flow-row">
+                        <div class="cycle-box" style="border-color: var(--danger-red);">
+                            <strong>Death/Decay</strong>
+                            <span>Decomposers</span>
+                        </div>
+                    </div>
+
+                    <div class="arrow-down">⬇</div>
+
+                    <!-- Row 5 -->
+                    <div class="flow-row">
+                        <div class="cycle-box">
+                            <strong>Denitrification</strong>
+                            <span>Bacteria release N₂</span>
+                        </div>
+                        <div class="arrow-side">⬇</div>
+                        <div class="cycle-box">
+                            <strong>Atmosphere</strong>
+                            <span>Nitrogen Gas (N₂)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 26. QUIZ -->
+    <section id="quiz" class="quiz-section">
+        <div class="container">
+            <h2 style="text-align: center;">26. Microbe Quiz</h2>
+            <div class="quiz-box">
+                <form id="microbeQuiz">
+                    <div class="q-item">
+                        <h4>1. Which microbe is used to make bread?</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q1" value="wrong"> Bacteria</label>
+                            <label><input type="radio" name="q1" value="correct"> Yeast</label>
+                            <label><input type="radio" name="q1" value="wrong"> Virus</label>
+                        </div>
+                    </div>
+                    <div class="q-item">
+                        <h4>2. What are medicines that kill bacteria called?</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q2" value="correct"> Antibiotics</label>
+                            <label><input type="radio" name="q2" value="wrong"> Antibodies</label>
+                            <label><input type="radio" name="q2" value="wrong"> Antigens</label>
+                        </div>
+                    </div>
+                    <div class="q-item">
+                        <h4>3. Which method is used to preserve raw mango pickles?</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q3" value="correct"> Common Salt</label>
+                            <label><input type="radio" name="q3" value="wrong"> Sugar</label>
+                            <label><input type="radio" name="q3" value="wrong"> Oil only</label>
+                        </div>
+                    </div>
+                    <div class="q-item">
+                        <h4>4. Which bacteria helps in nitrogen fixation?</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q4" value="correct"> Rhizobium</label>
+                            <label><input type="radio" name="q4" value="wrong"> Lactobacillus</label>
+                            <label><input type="radio" name="q4" value="wrong"> Yeast</label>
+                        </div>
+                    </div>
+                    <div class="q-item">
+                        <h4>5. Which of these is caused by a Virus?</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q5" value="wrong"> Cholera</label>
+                            <label><input type="radio" name="q5" value="correct"> Common Cold</label>
+                            <label><input type="radio" name="q5" value="wrong"> Typhoid</label>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <button type="button" class="btn" onclick="checkQuiz()">Submit Answers</button>
+                    </div>
+                    <div id="quiz-result"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">
+                <svg width="24" height="24" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 5 L93 27.5 V72.5 L50 95 L7 72.5 V27.5 L50 5Z" fill="none" stroke="#00bcd4" stroke-width="10"/>
+                    <circle cx="50" cy="50" r="10" fill="#00bcd4"/>
+                </svg>
+                NEXORA
+            </div>
+            <p style="font-size: 0.9rem; color: #555;">&copy; 2023 Nexora Bio-Systems. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function checkQuiz() {
+            const resultDiv = document.getElementById('quiz-result');
+            let score = 0;
+            const total = 5;
+            let answered = 0;
+
+            const answers = {
+                q1: 'correct',
+                q2: 'correct',
+                q3: 'correct',
+                q4: 'correct',
+                q5: 'correct'
+            };
+
+            for (let q in answers) {
+                const selected = document.querySelector(`input[name="${q}"]:checked`);
+                if (selected) {
+                    answered++;
+                    if (selected.value === answers[q]) {
+                        score++;
+                    }
+                }
+            }
+
+            if (answered < total) {
+                resultDiv.style.display = 'block';
+                resultDiv.style.background = '#333';
+                resultDiv.style.color = '#fff';
+                resultDiv.innerText = `Please answer all ${total} questions.`;
+                return;
+            }
+
+            resultDiv.style.display = 'block';
+            if (score === total) {
+                resultDiv.style.background = 'var(--brand-cyan)';
+                resultDiv.style.color = '#000';
+                resultDiv.innerHTML = `SPECIMEN ANALYSIS COMPLETE.<br>Score: ${score}/${total}`;
+            } else {
+                resultDiv.style.background = '#ff1744';
+                resultDiv.style.color = '#fff';
+                resultDiv.innerHTML = `CONTAMINATION DETECTED.<br>Score: ${score}/${total}. Try again.`;
+            }
+        }
+    </script>
+</body>
+</html>
